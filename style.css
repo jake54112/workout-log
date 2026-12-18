@@ -1,0 +1,797 @@
+body {
+  margin: 0;
+  padding-bottom: 80px;
+  background-color: #cce0ff;
+  font-family: sans-serif;
+}
+
+h1 {
+  color: #2255cc;
+  padding: 16px;
+}
+
+.bottom-menu {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  background-color: white;
+  border-top: 1px solid #aaaaaa;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.bottom-menu button {
+  flex: 1;
+  border: none;
+  background: none;
+  padding: 10px 0;
+  font-size: 22px;
+}
+
+.bottom-menu button span {
+  display: block;
+  font-size: 12px;
+  margin-top: 2px;
+}
+/* 화면 전환: 평소에는 모두 숨김, active가 붙은 화면만 보임 */
+.screen {
+  display: none;
+}
+
+.screen.active {
+  display: block;
+}
+
+/* 선택된 메뉴 버튼: 파란색 굵은 글씨 */
+.bottom-menu button.active {
+  color: #2255cc;
+  font-weight: bold;
+}
+/* ===== 기록 입력 화면 ===== */
+#record-form {
+  padding: 0 16px 90px 16px; /* 아래쪽 90px은 하단 메뉴에 가려지지 않게 비우는 공간 */
+}
+
+#record-form label {
+  display: block;
+  margin-top: 14px;
+  font-size: 15px;
+  font-weight: bold;
+}
+
+#record-form input,
+#record-form select {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 6px;
+  padding: 12px;
+  font-size: 16px;
+  border: 1px solid #99b3e6;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+#save-button {
+  display: block;
+  width: 100%;
+  margin-top: 24px;
+  padding: 14px;
+  font-size: 18px;
+  font-weight: bold;
+  color: #ffffff;
+  background: #2255cc;
+  border: none;
+  border-radius: 8px;
+}
+#record-form .test-check {
+  display: flex;
+  align-items: center;
+  font-weight: normal;
+}
+#record-form .test-check input {
+  width: auto;
+  margin: 0 8px 0 0;
+}
+#list-title {
+  margin: 24px 0 8px;
+  font-size: 18px;
+}
+
+.record-date {
+  margin-top: 16px;
+  padding: 6px 10px;
+  background: #e8eef7;
+  border-radius: 6px;
+  font-weight: bold;
+}
+
+.record-item {
+  padding: 10px;
+  border-bottom: 1px solid #ddd;
+}
+
+.record-item.is-test {
+  background: #fff6e0;
+}
+
+.record-main {
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.record-sub {
+  margin-top: 4px;
+  font-size: 14px;
+  color: #555;
+}
+.record-delete {
+  margin-top: 8px;
+  padding: 6px 12px;
+  font-size: 14px;
+  color: #c0392b;
+  background: #fff;
+  border: 1px solid #c0392b;
+  border-radius: 6px;
+}
+.record-edit {
+  margin-top: 8px;
+  margin-right: 8px;
+  padding: 6px 12px;
+  font-size: 14px;
+  color: #1a5fb4;
+  background: #fff;
+  border: 1px solid #1a5fb4;
+  border-radius: 6px;
+}
+.chart-box {
+    position: relative;
+    width: 100%;
+    height: 300px;
+    margin-top: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+
+.best-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 4px;
+    border-bottom: 1px solid #eee;
+}
+.cal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+.cal-dayname {
+  text-align: center;
+  font-size: 13px;
+  color: #666;
+  padding: 4px 0;
+}
+.cal-cell {
+  text-align: center;
+  padding: 10px 0;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  min-height: 24px;
+}
+.cal-empty {
+  border: none;
+}
+.cal-today {
+  border: 2px solid #4a90d9;
+  font-weight: bold;
+}
+.cal-option {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+.cal-workout {
+  background: #c8f0c8;
+  border-color: #6cc36c;
+  font-weight: bold;
+}
+.cal-cell {
+  cursor: pointer;
+}
+.cal-empty {
+  cursor: default;
+}
+.cal-detail {
+  margin-top: 14px;
+}
+.cal-detail-title {
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+.cal-detail-item {
+  padding: 8px 10px;
+  margin-bottom: 6px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 14px;
+}
+.cal-summary {
+  margin-bottom: 10px;
+  padding: 8px 10px;
+  background: #f1f7ee;
+  border-radius: 6px;
+  font-size: 14px;
+}
+.photo-form-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  margin: 10px 0;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+.photo-form-box input {
+  font-size: 16px;
+  padding: 8px;
+}
+#photo-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+.photo-card {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 6px;
+  text-align: center;
+}
+.photo-card-date {
+  font-size: 14px;
+  margin-bottom: 4px;
+}
+.photo-card img {
+  width: 100%;
+  border-radius: 6px;
+}
+.photo-delete-button {
+  margin-top: 6px;
+  width: 100%;
+  padding: 8px;
+  font-size: 14px;
+}
+.photo-compare-box {
+  display: flex;
+  gap: 8px;
+}
+.photo-compare-col {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+}
+.photo-compare-col select {
+  width: 100%;
+  font-size: 14px;
+  padding: 6px;
+  margin: 4px 0;
+}
+.photo-compare-col img {
+  width: 100%;
+  border-radius: 6px;
+}
+/* ===== 기록 화면: 제목 카드 ===== */
+#screen-record h1,
+#screen-record h2 {
+  margin: 20px 16px 12px 16px;
+  padding: 12px;
+  text-align: center;
+  font-size: 18px;
+  color: #ffffff;
+  background: #2255cc;
+  border-radius: 10px;
+}
+
+/* ===== 기록 화면: 체중 기록 카드 (연한 초록) ===== */
+#body-weight-box {
+  margin: 0 16px;
+  padding: 4px 16px 16px 16px;
+  background: #e6f4ea;
+  border: 1px solid #9ccfa8;
+  border-radius: 12px;
+}
+
+#body-weight-box label {
+  display: block;
+  margin-top: 14px;
+  font-size: 15px;
+  font-weight: bold;
+}
+
+#body-weight-box input {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 6px;
+  padding: 12px;
+  font-size: 16px;
+  border: 1px solid #9ccfa8;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+#body-weight-box .test-check {
+  display: flex;
+  align-items: center;
+  font-weight: normal;
+}
+
+#body-weight-box .test-check input {
+  width: auto;
+  margin: 0 8px 0 0;
+}
+
+#bw-save-button {
+  display: block;
+  width: 100%;
+  margin-top: 20px;
+  padding: 14px;
+  font-size: 18px;
+  font-weight: bold;
+  color: #ffffff;
+  background: #2e8b57;
+  border: none;
+  border-radius: 8px;
+}
+
+/* ===== 기록 화면: 목록 열기 버튼 ===== */
+#bw-toggle-button {
+  display: block;
+  width: 100%;
+  margin-top: 12px;
+  padding: 12px;
+  font-size: 16px;
+  font-weight: bold;
+  color: #2e8b57;
+  background: #ffffff;
+  border: 1px solid #2e8b57;
+  border-radius: 8px;
+}
+
+#toggle-list-button {
+  display: block;
+  width: calc(100% - 32px);
+  margin: 0 16px;
+  padding: 12px;
+  font-size: 16px;
+  font-weight: bold;
+  color: #2255cc;
+  background: #ffffff;
+  border: 1px solid #2255cc;
+  border-radius: 8px;
+}
+
+#record-list {
+  margin: 12px 16px;
+}
+/* ===== 통계 화면: 제목 카드 ===== */
+#screen-stats h1 {
+  margin: 20px 16px 12px 16px;
+  padding: 12px;
+  text-align: center;
+  font-size: 18px;
+  color: #ffffff;
+  background: #2255cc;
+  border-radius: 10px;
+}
+
+/* ===== 통계 화면: 구역 카드 공통 ===== */
+.stat-card {
+  margin: 0 16px 20px 16px;
+  padding: 14px;
+  border-radius: 12px;
+}
+
+.stat-card h2 {
+  margin: 0 0 12px 0;
+  padding: 10px;
+  text-align: center;
+  font-size: 17px;
+  color: #ffffff;
+  border-radius: 8px;
+}
+
+.stat-card label {
+  display: block;
+  margin: 12px 0 6px 0;
+  font-size: 15px;
+  font-weight: bold;
+}
+
+.stat-card select {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  font-size: 16px;
+  border: 1px solid #bbbbbb;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.stat-card .chart-box {
+  background: #ffffff;
+}
+
+.stat-card p {
+  margin: 8px 0 0 0;
+}
+
+/* ===== 구역별 색 ===== */
+.stat-card-1 {
+  background: #fff4d6;
+  border: 1px solid #e6c670;
+}
+.stat-card-1 h2 {
+  background: #c27c0e;
+}
+
+.stat-card-2 {
+  background: #efe6fa;
+  border: 1px solid #c9b3ea;
+}
+.stat-card-2 h2 {
+  background: #7b4fc9;
+}
+
+.stat-card-3 {
+  background: #e6f4ea;
+  border: 1px solid #9ccfa8;
+}
+.stat-card-3 h2 {
+  background: #2e8b57;
+}
+
+/* ===== 최고 중량 버튼과 목록 ===== */
+#best-toggle-button {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  font-size: 16px;
+  font-weight: bold;
+  color: #7b4fc9;
+  background: #ffffff;
+  border: 1px solid #7b4fc9;
+  border-radius: 8px;
+}
+
+#best-list {
+  margin-top: 10px;
+  padding: 4px 10px;
+  background: #ffffff;
+  border-radius: 8px;
+}
+/* ===== 통계 화면: 그래프·목록 안쪽 배경색 ===== */
+.stat-card-1 .chart-box {
+  background: #fff9e0;
+  border: 1px solid #e6c670;
+}
+
+.stat-card-2 #best-list {
+  background: #f7f2fd;
+  border: 1px solid #c9b3ea;
+}
+
+.stat-card-3 .chart-box {
+  background: #f0faf3;
+  border: 1px solid #9ccfa8;
+}
+/* ===== 달력 화면: 제목 카드 ===== */
+#screen-calendar h1 {
+  margin: 20px 16px 12px 16px;
+  padding: 12px;
+  text-align: center;
+  font-size: 18px;
+  color: #ffffff;
+  background: #2255cc;
+  border-radius: 10px;
+}
+
+/* ===== 달력 화면: 월 이동 영역 ===== */
+.cal-header {
+  margin: 0 16px 12px 16px;
+  padding: 10px 12px;
+  background: #ffffff;
+  border-radius: 12px;
+}
+
+.cal-header button {
+  padding: 8px 12px;
+  font-size: 14px;
+  font-weight: bold;
+  color: #ffffff;
+  background: #2255cc;
+  border: none;
+  border-radius: 8px;
+}
+
+#cal-title {
+  font-size: 17px;
+}
+
+.cal-option {
+  margin: 0 16px 10px 16px;
+}
+
+.cal-summary {
+  margin: 0 16px 12px 16px;
+  border: 1px solid #cfe3c8;
+}
+
+/* ===== 달력 화면: 달력판 카드 (연한 하늘색) ===== */
+#cal-grid {
+  margin: 0 16px;
+  padding: 10px;
+  background: #e3f2f7;
+  border: 1px solid #9fcbd8;
+  border-radius: 12px;
+}
+
+#cal-grid .cal-cell {
+  background: #ffffff;
+}
+
+#cal-grid .cal-workout {
+  background: #c8f0c8;
+}
+
+#cal-grid .cal-empty {
+  background: transparent;
+  border: none;
+}
+
+/* 일요일 = 빨강, 토요일 = 파랑 */
+#cal-grid > :nth-child(7n+1) {
+  color: #d62828;
+}
+#cal-grid > :nth-child(7n) {
+  color: #2255cc;
+}
+
+/* ===== 달력 화면: 날짜 상세 카드 ===== */
+#cal-detail {
+  margin: 14px 16px 20px 16px;
+  padding: 12px;
+  background: #ffffff;
+  border: 1px solid #9fcbd8;
+  border-radius: 12px;
+}
+
+#cal-detail:empty {
+  display: none;
+}
+/* ===== 기록 화면: 운동 입력 폼 카드 (파랑) ===== */
+#record-form {
+  margin: 0 16px;
+  padding: 4px 16px 16px 16px;
+  background: #eef4ff;
+  border: 1px solid #99b3e6;
+  border-radius: 12px;
+}
+
+/* ===== 기록 화면: 체중 기록 제목 칸 (초록) ===== */
+#screen-record #record-form + h2 {
+  background: #2e8b57;
+}
+
+/* ===== 기록 화면: 저장된 기록 (주황) ===== */
+#screen-record #list-title {
+  background: #d9730d;
+}
+
+#toggle-list-button {
+  color: #d9730d;
+  border: 1px solid #d9730d;
+}
+
+#record-list {
+  padding: 10px;
+  background: #fff1e0;
+  border: 1px solid #f0c08a;
+  border-radius: 12px;
+}
+
+#record-list .record-date {
+  background: #ffd9a8;
+}
+/* ===== 사진 화면: 제목 카드 ===== */
+#screen-photo h1 {
+  margin: 20px 16px 12px 16px;
+  padding: 12px;
+  text-align: center;
+  font-size: 18px;
+  color: #ffffff;
+  background: #2255cc;
+  border-radius: 10px;
+}
+
+#screen-photo h3 {
+  margin: 20px 16px 12px 16px;
+  padding: 10px;
+  text-align: center;
+  font-size: 17px;
+  color: #ffffff;
+  border-radius: 10px;
+}
+
+#screen-photo .photo-form-box + h3 {
+  background: #178a7c;
+}
+
+#screen-photo #compare-message + h3 {
+  background: #5b5fc7;
+}
+
+/* ===== 사진 화면: 사진 등록 카드 (분홍) ===== */
+.photo-form-box {
+  margin: 0 16px;
+  padding: 14px;
+  background: #fde8ef;
+  border: 1px solid #f0a8c0;
+  border-radius: 12px;
+}
+
+.photo-form-box label {
+  font-size: 15px;
+  font-weight: bold;
+}
+
+.photo-form-box input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  background: #ffffff;
+  border: 1px solid #f0a8c0;
+  border-radius: 8px;
+}
+
+#photo-save-button {
+  margin-top: 6px;
+  padding: 14px;
+  font-size: 18px;
+  font-weight: bold;
+  color: #ffffff;
+  background: #c2185b;
+  border: none;
+  border-radius: 8px;
+}
+
+#photo-message {
+  margin: 0;
+}
+
+/* ===== 사진 화면: 사진 비교 카드 (청록) ===== */
+.photo-compare-box {
+  margin: 0 16px;
+  padding: 12px;
+  background: #e0f4f1;
+  border: 1px solid #8fd0c7;
+  border-radius: 12px;
+}
+
+.photo-compare-col label {
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.photo-compare-col select {
+  background: #ffffff;
+  border: 1px solid #8fd0c7;
+  border-radius: 8px;
+}
+
+#compare-message {
+  margin: 8px 16px 0 16px;
+}
+
+/* ===== 사진 화면: 저장된 사진 카드 (남보라) ===== */
+#photo-list {
+  margin: 0 16px 20px 16px;
+  padding: 10px;
+  background: #eceefb;
+  border: 1px solid #b9bdf0;
+  border-radius: 12px;
+}
+
+#photo-list p {
+  margin: 0;
+}
+
+.photo-card {
+  background: #ffffff;
+}
+
+.photo-delete-button {
+  color: #c0392b;
+  background: #ffffff;
+  border: 1px solid #c0392b;
+  border-radius: 6px;
+}
+/* ===== 설정 화면 ===== */
+#screen-settings h1 {
+  margin: 20px 16px 12px 16px;
+  padding: 12px;
+  text-align: center;
+  font-size: 18px;
+  color: #ffffff;
+  background: #2255cc;
+  border-radius: 10px;
+}
+
+#screen-settings h3 {
+  margin: 20px 16px 12px 16px;
+  padding: 10px;
+  text-align: center;
+  font-size: 17px;
+  color: #ffffff;
+  border-radius: 10px;
+}
+
+#screen-settings h3:nth-of-type(1) {
+  background: #8d5a2b;
+}
+
+#screen-settings h3:nth-of-type(2) {
+  background: #455a64;
+}
+
+#screen-settings p {
+  margin: 0 16px 12px 16px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #333333;
+}
+
+#import-file {
+  display: block;
+  width: calc(100% - 32px);
+  box-sizing: border-box;
+  margin: 0 16px 12px 16px;
+  padding: 12px;
+  font-size: 15px;
+  background: #ffffff;
+  border: 1px solid #c8a77f;
+  border-radius: 8px;
+}
+
+#import-button,
+#export-button {
+  display: block;
+  width: calc(100% - 32px);
+  margin: 0 16px;
+  padding: 14px;
+  font-size: 17px;
+  font-weight: bold;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+}
+
+#import-button {
+  background: #8d5a2b;
+}
+
+#export-button {
+  margin-bottom: 20px;
+  background: #455a64;
+}
+/* ===== 테스트 데이터 체크칸 숨기기 (기능은 그대로 유지) ===== */
+#record-form .test-check,
+#body-weight-box .test-check {
+  display: none;
+}
