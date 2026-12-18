@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>운동 기록</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<main>
+  <section id="screen-record" class="screen active">
+    <h1>기록 화면</h1>
+  <form id="record-form">
+
+  <label>날짜
+    <input type="date" id="input-date">
+  </label>
+
+  <label>운동 부위
+    <select id="input-part">
+      <option value="">선택하세요</option>
+      <option value="가슴">가슴</option>
+      <option value="등">등</option>
+      <option value="어깨">어깨</option>
+      <option value="하체">하체</option>
+      <option value="팔">팔</option>
+      <option value="복근">복근</option>
+      <option value="유산소">유산소</option>
+    </select>
+  </label>
+
+  <label>운동 종목
+    <input type="text" id="input-exercise" placeholder="예: 벤치프레스">
+  </label>
+
+  <label>운동 순서 (오늘 몇 번째 운동인지)
+    <input type="number" id="input-order" min="1" inputmode="numeric" placeholder="예: 1">
+  </label>
+
+  <label>컨디션
+    <select id="input-condition">
+      <option value="">선택하세요</option>
+      <option value="좋음">좋음</option>
+      <option value="보통">보통</option>
+      <option value="나쁨">나쁨</option>
+    </select>
+  </label>
+
+  <label>세트 수
+    <input type="number" id="input-sets" min="1" inputmode="numeric" placeholder="예: 4">
+  </label>
+
+  <label>중량 (kg)
+    <input type="number" id="input-weight" min="0" step="0.5" inputmode="decimal" placeholder="예: 60">
+  </label>
+
+  <label>반복 횟수
+    <input type="number" id="input-reps" min="1" inputmode="numeric" placeholder="예: 10">
+  </label>
+  <label class="test-check">
+    <input type="checkbox" id="input-is-test">
+    테스트 데이터 (체크하면 테스트로 저장)
+  </label>
+  <button type="button" id="save-button">저장</button>
+<button type="button" id="cancel-edit-button" style="display: none;">수정 취소</button>
+
+</form>
+<h2>체중 기록</h2>
+  <div id="body-weight-box">
+    <label>날짜
+      <input type="date" id="bw-date">
+    </label>
+    <label>체중 (kg)
+      <input type="number" id="bw-weight" min="0" step="0.1" inputmode="decimal" placeholder="예: 72.5">
+    </label>
+    <label class="test-check">
+      <input type="checkbox" id="bw-is-test">
+      테스트 데이터 (체크하면 테스트로 저장)
+    </label>
+    <button type="button" id="bw-save-button">체중 저장</button>
+    <p id="bw-message"></p>
+    <button type="button" id="bw-toggle-button">체중 목록 열기</button>
+    <div id="bw-list" style="display: none;"></div>
+  </div>
+  <h2 id="list-title">저장된 운동기록</h2>
+   <button type="button" id="toggle-list-button">기록 목록 열기</button>
+  <div id="record-list" style="display: none;"></div>
+    </section>
+  <section id="screen-stats" class="screen">
+    <h1>통계 화면</h1>
+      <div class="stat-card stat-card-1">
+      <h2>종목별 중량 변화</h2>
+      <label for="chart-exercise">종목 선택</label>
+      <select id="chart-exercise"></select>
+      <div class="chart-box">
+          <canvas id="weight-chart"></canvas>
+      </div>
+      <p id="chart-message"></p>
+    </div>
+
+    <div class="stat-card stat-card-2">
+      <h2>종목별 최고 중량</h2>
+      <button type="button" id="best-toggle-button">최고 중량 열기</button>
+      <div id="best-box" style="display: none;">
+        <label for="best-exercise">종목 선택</label>
+        <select id="best-exercise"></select>
+        <div id="best-list"></div>
+      </div>
+    </div>
+
+    <div class="stat-card stat-card-3">
+      <h2>체중 변화</h2>
+      <div class="chart-box">
+          <canvas id="body-weight-chart"></canvas>
+      </div>
+      <p id="bw-chart-message"></p>
+    </div>
+  </section>
+
+  <section id="screen-calendar" class="screen">
+    <h1>달력 화면</h1>
+    <div class="cal-header">
+    <button id="cal-prev-button" type="button">◀ 이전달</button>
+    <strong id="cal-title"></strong>
+    <button id="cal-next-button" type="button">다음달 ▶</button>
+  </div>
+   <label class="cal-option">
+    <input type="checkbox" id="cal-include-test" checked> 테스트 기록 포함
+  </label>
+    <div id="cal-summary" class="cal-summary"></div>
+  <div id="cal-grid" class="cal-grid"></div>
+  <div id="cal-detail" class="cal-detail"></div>
+  </section>
+
+  <section id="screen-photo" class="screen">
+    <h1>사진 화면</h1>
+    <div class="photo-form-box">
+  <label for="photo-date">촬영 날짜</label>
+  <input type="date" id="photo-date">
+
+  <label for="photo-file">사진 선택</label>
+  <input type="file" id="photo-file" accept="image/*">
+  <button type="button" id="photo-save-button">사진 저장</button>
+  <p id="photo-message"></p>
+</div>
+<h3>사진 비교</h3>
+<div class="photo-compare-box">
+  <div class="photo-compare-col">
+    <label for="compare-left">과거 사진</label>
+    <select id="compare-left"></select>
+    <img id="compare-left-img" alt="과거 사진">
+  </div>
+  <div class="photo-compare-col">
+    <label for="compare-right">최근 사진</label>
+    <select id="compare-right"></select>
+    <img id="compare-right-img" alt="최근 사진">
+  </div>
+</div>
+<p id="compare-message"></p>
+<h3>저장된 사진</h3>
+<div id="photo-list"></div>
+  </section>
+
+  <section id="screen-settings" class="screen">
+    <h1>설정 화면</h1>
+    <h3>샘플 기록 불러오기</h3>
+<p>파일을 고른 뒤 [불러오기]를 누르면 기존 기록 뒤에 추가됩니다.</p>
+<input type="file" id="import-file" accept=".json">
+<button type="button" id="import-button">불러오기</button>
+<h3>백업 (파일로 내보내기)</h3>
+<p>저장된 모든 기록을 파일 하나로 저장합니다. 이 파일은 위의 [불러오기]로 복원할 수 있습니다.</p>
+<button type="button" id="export-button">내보내기</button>
+  </section>
+</main>
+
+  <nav class="bottom-menu">
+    <button class="active">📝<span>기록</span></button>
+    <button>📊<span>통계</span></button>
+    <button>📅<span>달력</span></button>
+    <button>📷<span>사진</span></button>
+    <button>⚙️<span>설정</span></button>
+  </nav>
+<script src="js/chart.umd.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
